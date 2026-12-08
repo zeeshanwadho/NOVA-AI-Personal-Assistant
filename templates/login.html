@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVA AI · Welcome</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="auth-bg"><main class="auth-card"><div class="brand-mark">N</div><p class="eyebrow">YOUR PERSONAL AI WORKSPACE</p><h1>Welcome to NOVA</h1><p class="muted">A calmer way to think, plan, and get things done.</p>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="notice">{% for message in messages %}{{ message }}{% endfor %}</div>{% endif %}{% endwith %}
+<form method="post" action="{{ url_for('register' if mode == 'register' else 'login') }}">
+{% if mode == 'register' %}<label>Your name<input name="name" required maxlength="100" placeholder="Your name"></label>{% endif %}
+<label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required minlength="8" placeholder="At least 8 characters"></label>
+<button class="primary full" type="submit">{{ 'Create account' if mode == 'register' else 'Sign in' }}</button></form>
+<p class="switch">{{ 'Already have an account?' if mode == 'register' else 'New to NOVA?' }} <a href="{{ url_for('login' if mode == 'register' else 'register') }}">{{ 'Sign in' if mode == 'register' else 'Create account' }}</a></p>
+</main></body></html>
